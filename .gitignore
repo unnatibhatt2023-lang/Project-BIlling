@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+
+# Gradle / Kotlin
+.gradle/
+build/
+*.class
+.idea/
+*.iml
+
+# Node / React
+node_modules/
+dist/
