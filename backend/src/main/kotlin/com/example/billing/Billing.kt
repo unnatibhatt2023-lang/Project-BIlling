@@ -1,6 +1,7 @@
 package com.example.billing
 
 import java.math.BigDecimal
+import java.math.RoundingMode
 
 enum class Specialty { Ortho, Cardio }
 
@@ -46,5 +47,5 @@ fun calculateBill(fees: BigDecimal, priorCompletedVisits: Int): Bill {
 }
 
 private fun money(value: BigDecimal): BigDecimal {
-    return value.setScale(2, BigDecimal.ROUND_HALF_UP)
+    return value.setScale(2, RoundingMode.HALF_UP)
 }
