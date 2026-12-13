@@ -23,7 +23,7 @@ class BillCalTest {
     fun `zero visits gives zero discount`() {
         val result = countvisit(0)
         assertEquals(0, result)
-    }   
+    }
 
     @Test
     fun `one visit gives one percent`() {
@@ -37,7 +37,7 @@ class BillCalTest {
         assertEquals(2, result)
     }
 
-    
+
     @Test
     fun `ten visit gives ten percent`() {
         val result = countvisit(10)
@@ -48,6 +48,17 @@ class BillCalTest {
     fun `fourteen visit gives ten percent`() {
         val result = countvisit(14)
         assertEquals(10, result)
+    }
+
+    @Test
+    fun `example from assignment`() {
+        val bill = calculateBill(BigDecimal("800"), 3)
+
+        assertEquals(BigDecimal("24.00"), bill.discount)
+        assertEquals(BigDecimal("93.12"), bill.GST)
+        assertEquals(BigDecimal("869.12"), bill.total)
+        assertEquals(BigDecimal("782.21"), bill.insurance)
+        assertEquals(BigDecimal("86.91"), bill.copay)
     }
 
 }
