@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import BillSummary from './components/BillSummary'
-import { calculateBill } from './api/billing'
+import { calculateBill, yearsOfExp} from './api/billing'
 
 const intialform = {
     firstName: '',
@@ -19,12 +19,12 @@ const intialform = {
 }
 
 function Field({ label, name, value, onChange, type = 'text' }) {
-  return (
-    <label>
-      {label}
-      <input name={name} type={type} value={value} onChange={onChange} />
-    </label>
-  )
+    return (
+        <label>
+            {label}
+            <input name={name} type={type} value={value} onChange={onChange} />
+        </label>
+    )
 }
 
 
@@ -45,10 +45,10 @@ export default function App() {
         setLoading(true)
         try {
             const billresult = await calculateBill({
-        specialty: form.specialty,
-        yearsOfExperience: yearsSince(form.practiceStartDate),
-        priorCompletedVisits: Number(form.priorCompletedVisits),
-      })
+                specialty: form.doctorSpeciality,
+                yearsOfExp: yearsOfExp(form.practiceStartDate),
+                priorCompletedVisits: Number(form.priorCompletedVisits),
+            })
             setBill(billresult)
         } catch (err) {
             setError(err.message)
