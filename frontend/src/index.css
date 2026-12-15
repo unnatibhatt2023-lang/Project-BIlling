@@ -109,3 +109,27 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+/* Healthcare Billing form and summary styles */
+fieldset {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px 16px;
+  margin-bottom: 16px;
+}
+
+fieldset legend {
+  grid-column: 1 / -1;
+}
+
+fieldset label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+fieldset input,
+fieldset select {
+  width: 100%;
+  box-sizing: border-box;
+}
