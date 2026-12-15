@@ -5,8 +5,8 @@ An Healthcare billing app for a healthcare visit. A Kotlin/Micronaut backend cal
 ## Project layout
 
 Project-BIlling/
- backend -   Kotlin + Micronaut REST API, JUnit 5 tests
- frontend -   React + Vite form and bill summary
+ - backend -   Kotlin + Micronaut REST API, JUnit 5 tests
+ - frontend -   React + Vite form and bill summary
 
 ## Requirements
 
@@ -16,9 +16,9 @@ Project-BIlling/
 
 ## Run the backend
 
-cd backend
-To run unit and API tests - ./gradlew test
-Start the server with - ./gradlew run
+- cd backend
+1. To run unit and API tests - ./gradlew test
+2. Start the server with - ./gradlew run
 
 
 ### API
@@ -51,9 +51,9 @@ specialty values will be Ortho and Cardio.
 
 ## Run the frontend
 
-cd frontend
-npm install
-npm run dev
+- cd frontend
+1. npm install
+2. npm run dev
 
 
 ## Bill calculation:
@@ -87,7 +87,7 @@ npm run dev
 
 ## Setup notes
 
-The project scaffolding (Gradle setup, Micronaut project files, and Vite setup) was generated with some online documentation. The billing logic, its tests, and the form's API wiring were written by hand.
+The project has (Gradle setup, Micronaut project files, and Vite setup) was generated with some online documentation. The billing logic, its tests, and the form's API wiring were written by hand.
 
 ## Debugging notes
 
@@ -109,4 +109,3 @@ The project scaffolding (Gradle setup, Micronaut project files, and Vite setup) 
 - [BigDecimal (Java 17)](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/math/BigDecimal.html)
 - [Micronaut Core guide](https://micronaut-projects.github.io/micronaut-core/latest/guide/index.html)
 - [Micronaut Serialization: Serdeable](https://micronaut-projects.github.io/micronaut-serialization/2.16.1/api/io/micronaut/serde/annotation/Serdeable.html)
-- [Micronaut security test guide](https://micronaut-projects.github.io/micronaut-guides/latest/micronaut-security-test-gradle-kotlin.html) (consulted; this project does not use security yet)
