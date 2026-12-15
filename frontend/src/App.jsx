@@ -48,6 +48,8 @@ export default function App() {
                 specialty: form.doctorSpeciality,
                 yearsOfExp: yearsOfExp(form.practiceStartDate),
                 priorCompletedVisits: Number(form.priorCompletedVisits),
+                DOB: form.dob,
+                age: Number(form.age)
             })
             setBill(billresult)
         } catch (err) {

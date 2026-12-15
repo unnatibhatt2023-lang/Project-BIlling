@@ -22,7 +22,9 @@ fun Bill.toResponse(): BillResponse {
 data class BillRequest(
     val specialty: Specialty,
     val yearsOfExp: Int,
-    val priorCompletedVisits: Int
+    val priorCompletedVisits: Int,
+    val dob: String,
+    val age: Int
 )
 
 @Serdeable
