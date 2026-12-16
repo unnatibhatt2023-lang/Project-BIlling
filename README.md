@@ -87,11 +87,8 @@ specialty values will be Ortho and Cardio.
 
 ## Setup notes
 
-<<<<<<< HEAD
-The project has (Gradle setup, Micronaut project files, and Vite setup) was generated with some online documentation. The billing logic, its tests, and the form's API wiring were written by hand.
-=======
 The project scaffolding (Gradle setup, Micronaut project files, and Vite setup) was generated with some online documentation. The billing logic, its tests, and the form's API wiring were written by hand. I used AI to help prepare the README file. I first consolidated all my notes and thoughts into a single document and then used AI to organize and structure them into the README.
->>>>>>> 7869c34 (Updated README with Rails and Kotlin comparison)
+
 
 ## Debugging notes
 
@@ -108,7 +105,7 @@ The project scaffolding (Gradle setup, Micronaut project files, and Vite setup) 
 - Loading state on the submit button, disabled until required fields are filled
 
 
-# Personal Notes to compare Rails with Kotlin, Micronaut;
+## Personal Notes to compare Rails with Kotlin, Micronaut;
 
 ## Basics
 
