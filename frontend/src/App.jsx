@@ -1,11 +1,10 @@
 import { useState } from 'react'
 import BillSummary from './components/BillSummary'
-import { calculateBill, yearsOfExp} from './api/billing'
+import { calculateBill, yearsOfExp, calculateAge} from './api/billing'
 
 const intialform = {
     firstName: '',
     lastName: '',
-    age: '',
     dob: '',
     priorCompletedVisits: '',
     binNo: '',
@@ -33,6 +32,7 @@ export default function App() {
     const [bill, setBill] = useState(null)
     const [error, setError] = useState(null)
     const [loading, setLoading] = useState(false)
+    const patientAge = calculateAge(form.dob)
 
     function handleChange(e) {
         const { name, value } = e.target
@@ -48,8 +48,6 @@ export default function App() {
                 specialty: form.doctorSpeciality,
                 yearsOfExp: yearsOfExp(form.practiceStartDate),
                 priorCompletedVisits: Number(form.priorCompletedVisits),
-                DOB: form.dob,
-                age: Number(form.age)
             })
             setBill(billresult)
         } catch (err) {
@@ -66,53 +64,57 @@ export default function App() {
                 <fieldset>
                     <legend>Patient Information</legend>
                     <label>
-                        First Name:
+                        First Name *:
                         <input type="text" name="firstName" value={form.firstName} onChange={handleChange} required />
                     </label>
                     <label>
-                        Last Name:
+                        Last Name *:
                         <input type="text" name="lastName" value={form.lastName} onChange={handleChange} required />
                     </label>
                     <label>
-                        Age:
-                        <input type="number" name="age" value={form.age} onChange={handleChange} required />
-                    </label>
-                    <label>
-                        Date of Birth:
+                        Date of Birth *:
                         <input type="date" name="dob" value={form.dob} onChange={handleChange} required />
                     </label>
                     <label>
-                        Prior Completed Visits:
+                        Age *:
+                        <input type="text" value={patientAge ?? ""} readOnly disabled />
+                    </label>
+                    <label>
+                        Prior Completed Visits *:
                         <input type="number" name="priorCompletedVisits" value={form.priorCompletedVisits} onChange={handleChange} required />
                     </label>
                 </fieldset>
                 <fieldset>
                     <legend>Insurance Information</legend>
                     <label>
-                        BIN No:
+                        BIN No *:
                         <input type="text" name="binNo" value={form.binNo} onChange={handleChange} required />
                     </label>
                     <label>
-                        PCN No:
+                        PCN No *:
                         <input type="text" name="pcnNo" value={form.pcnNo} onChange={handleChange} required />
                     </label>
                     <label>
-                        Member ID:
+                        Member ID *:
                         <input type="text" name="memberId" value={form.memberId} onChange={handleChange} required />
                     </label>
                 </fieldset>
                 <fieldset>
                     <legend>Doctor Information</legend>
                     <label>
-                        Doctor First Name:
+                        NPI No. *:
+                        <input type="text" name="npiNo" value={form.npiNo} onChange={handleChange} required />
+                    </label>
+                    <label>
+                        Doctor First Name *:
                         <input type="text" name="doctorFirstName" value={form.doctorFirstName} onChange={handleChange} required />
                     </label>
                     <label>
-                        Doctor Last Name:
+                        Doctor Last Name *:
                         <input type="text" name="doctorLastName" value={form.doctorLastName} onChange={handleChange} required />
                     </label>
                     <label>
-                        Doctor Speciality:
+                        Doctor Speciality *:
                         <select name="doctorSpeciality" value={form.doctorSpeciality} onChange={handleChange} required>
                             <option value="">Select</option>
                             <option value="Ortho">Ortho</option>
@@ -120,11 +122,8 @@ export default function App() {
                         </select>
                     </label>
                     <label>
-                        Practice Start Date:
+                        Practice Start Date *:
                         <input type="date" name="practiceStartDate" value={form.practiceStartDate} onChange={handleChange} required />
-                    </label>
-                    <label> NPI No.
-                        <input type="text" name="npiNo" value={form.npiNo} onChange={handleChange} required />
                     </label>
                 </fieldset>
                 <button type="submit">Calculate bill</button>

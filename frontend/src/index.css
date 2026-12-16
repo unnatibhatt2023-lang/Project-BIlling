@@ -132,4 +132,6 @@ fieldset input,
 fieldset select {
   width: 100%;
   box-sizing: border-box;
+  min-height: 38px;
+  padding: 8px 10px;
 }

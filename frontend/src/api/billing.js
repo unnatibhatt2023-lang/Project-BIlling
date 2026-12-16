@@ -1,4 +1,8 @@
-export function yearsOfExp(dateString, today = new Date()) {
+export function wholeYearsSince(dateString, today = new Date()) {
+
+  if (!dateString) {
+    return "";
+  }
   const start = new Date(dateString)
   let years = today.getFullYear() - start.getFullYear()
   const monthDiff = today.getMonth() - start.getMonth()
@@ -8,7 +12,13 @@ export function yearsOfExp(dateString, today = new Date()) {
   }
   return Math.max(years, 0)
 }
+export function yearsOfExp(dateString, today = new Date()) {
+  return wholeYearsSince(dateString, today);
+}
 
+export function calculateAge(dateString, today = new Date()) {
+  return wholeYearsSince(dateString, today);
+}
 export async function calculateBill(payload) {
   const response = await fetch('/api/bill', {
     method: 'POST',
