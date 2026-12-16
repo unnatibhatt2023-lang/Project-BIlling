@@ -13,7 +13,7 @@ Project-BIlling/
 │       │   └── billing/
 │       │       ├── Billing.kt          billing rules
 │       │       └── api/
-│       │           ├── Dtos.kt         request and response classes
+│       │           ├── BillAPI.kt         request and response classes
 │       │           └── BillController.kt
 │       └── test/kotlin/com/example/billing/
 │           ├── BillcalTest.kt          billing unit tests
@@ -134,6 +134,7 @@ The project scaffolding (Gradle setup, Micronaut project files, and Vite setup) 
 - The current UI is intentionally basic. The focus of this assignment is the billing logic and the API, so the form uses plain HTML elements with minimal styling.
 
 - The interface could be improved with CSS, JavaScript, and React, and the page design could follow a Figma design.
+
 
 ## Personal Notes to compare Rails with Kotlin, Micronaut;
 
