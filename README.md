@@ -87,7 +87,11 @@ specialty values will be Ortho and Cardio.
 
 ## Setup notes
 
+<<<<<<< HEAD
 The project has (Gradle setup, Micronaut project files, and Vite setup) was generated with some online documentation. The billing logic, its tests, and the form's API wiring were written by hand.
+=======
+The project scaffolding (Gradle setup, Micronaut project files, and Vite setup) was generated with some online documentation. The billing logic, its tests, and the form's API wiring were written by hand. I used AI to help prepare the README file. I first consolidated all my notes and thoughts into a single document and then used AI to organize and structure them into the README.
+>>>>>>> 7869c34 (Updated README with Rails and Kotlin comparison)
 
 ## Debugging notes
 
@@ -102,6 +106,50 @@ The project has (Gradle setup, Micronaut project files, and Vite setup) was gene
 - Validation: NPI format (10 digits), DOB format, practice start date not in the future, non-negative years and visits
 - Accessibility checks and a may be receipt style bill layout
 - Loading state on the submit button, disabled until required fields are filled
+
+
+# Personal Notes to compare Rails with Kotlin, Micronaut;
+
+## Basics
+
+- Define a method: Rails uses `def`. Kotlin uses `fun`. Example: `fun calculateBill(...)` in `Billing.kt`.
+- Types: Ruby checks types at runtime. Kotlin checks them at compile time, so `yearsOfExp: Int` rejects a string before the app runs.
+- Nullable values: Ruby uses `nil` and `&.`. Kotlin uses `null`, a `?` type, and `!!` to assert non-null. Example: `response.body()!!` in the test.
+- String interpolation: Ruby uses `"#{x}"`. Kotlin uses `"$x"` or `"${x}"`.
+- Single-expression methods: Ruby returns the last line automatically. Kotlin can write `fun f() = expression`, or use `return` in a block body.
+
+## Web layer
+
+- Routes: Rails uses `config/routes.rb`. Micronaut uses annotations on the class. Example: `@Controller("/api/bill")` in `BillController.kt`.
+- Controller: Rails uses a class that inherits from `ApplicationController`. Micronaut uses a plain class with annotated methods. Example: `BillController.createBill`.
+- Request input: Rails reads `params[:bill]` and uses strong params. Micronaut binds the body with `@Body billRequest: BillRequest`.
+- JSON output: Rails uses `to_json` or `jbuilder` views. Micronaut uses `@Serdeable` on the class. Example: `BillResponse`.
+- Bad input: Rails usually checks `params` by hand. Micronaut returns a 400 automatically when the body can't be converted to `BillRequest`.
+
+## Data and types
+
+- Model or DTO: Rails uses ActiveRecord or a plain class. Kotlin uses `data class`. Examples: `Bill` and `BillRequest`.
+- Money: Ruby uses `BigDecimal`. Kotlin uses `java.math.BigDecimal` with `setScale`. Example: `money()` in `Billing.kt`, which rounds to two places.
+- Constants and choices: Ruby uses constants or symbols. Kotlin uses `enum class`. Example: `enum class Specialty { Ortho, Cardio }`.
+- Extending a class: Ruby uses monkey-patching or modules. Kotlin uses extension functions. Example: `fun Bill.toResponse()` in `Dtos.kt`.
+
+## Project setup
+
+- Dependencies: Rails uses a `Gemfile` with Bundler. Micronaut uses `build.gradle` with Gradle. Example: `backend/build.gradle`.
+- Start the server: Rails uses `rails server`. Micronaut uses `./gradlew run`, which needs a `main` function. Example: `Application.kt`, which was missing and caused the early error.
+- Scaffolding: Rails uses `rails new`. Micronaut uses Micronaut Launch. Example: the generated `build.gradle` and `Application.kt`.
+- Frontend: Rails uses ERB views or Hotwire. Here the frontend is a separate React app built with Vite in `frontend/`.
+
+## Testing
+
+- Run tests: Rails uses `bundle exec rspec`. Kotlin uses `./gradlew test` with JUnit 5. Examples: `BillCalTest` and `BillAPITest`.
+- API tests: Rails uses request specs. Micronaut uses `@MicronautTest` with an `@Client`. Example: `BillAPITest` posts to `/api/bill`.
+
+## More differences
+
+- Compile errors come first. Kotlin reports type mismatches and typos before the app runs.
+- Micronaut has no autoloading. Rails finds a class from its file name. Micronaut needs its entry point and packages set up explicitly, which is why `Application.kt` mattered.
+- Errors are typed. A bad request body returns a 400 because Micronaut can't convert it to `BillRequest`.
 
 ## References
 
