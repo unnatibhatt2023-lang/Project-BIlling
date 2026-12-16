@@ -16,6 +16,15 @@ class BillCalTest {
         assertEquals(BigDecimal("2000"), consultationCharges(Specialty.Cardio, 35))
         assertEquals(BigDecimal("2000"), consultationCharges(Specialty.Cardio, 30))
         assertEquals(BigDecimal("1000"), consultationCharges(Specialty.Cardio, 19))
+        assertEquals(BigDecimal("900"), consultationCharges(Specialty.Dermatology, 15))
+        assertEquals(BigDecimal("900"), consultationCharges(Specialty.Dermatology, 19))
+        assertEquals(BigDecimal("1200"), consultationCharges(Specialty.Dermatology, 20))
+        assertEquals(BigDecimal("1200"), consultationCharges(Specialty.Dermatology, 29))
+        assertEquals(BigDecimal("1700"), consultationCharges(Specialty.Dermatology, 30))
+        assertEquals(BigDecimal("950"), consultationCharges(Specialty.Rheumatology, 15))
+        assertEquals(BigDecimal("1250"), consultationCharges(Specialty.Rheumatology, 29))
+        assertEquals(BigDecimal("1750"), consultationCharges(Specialty.Rheumatology, 30))
+        assertEquals(BigDecimal("1750"), consultationCharges(Specialty.Rheumatology, 35))
 
     }
 

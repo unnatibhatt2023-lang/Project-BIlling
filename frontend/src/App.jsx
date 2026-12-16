@@ -119,6 +119,8 @@ export default function App() {
                             <option value="">Select</option>
                             <option value="Ortho">Ortho</option>
                             <option value="Cardio">Cardio</option>
+                            <option value="Dermatology">Dermatology</option>
+                            <option value="Rheumatology">Rheumatology</option>
                         </select>
                     </label>
                     <label>

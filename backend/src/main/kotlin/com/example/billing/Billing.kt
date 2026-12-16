@@ -5,11 +5,13 @@ import java.math.RoundingMode
 import java.time.LocalDate
 import java.time.Period
 
-enum class Specialty { Ortho, Cardio }
+enum class Specialty { Ortho, Cardio, Dermatology, Rheumatology }
 
 private val FEES: Map<Specialty, List<BigDecimal>> = mapOf(
     Specialty.Ortho to listOf("800", "1000", "1500").map { BigDecimal(it) },
     Specialty.Cardio to listOf("1000", "1500", "2000").map { BigDecimal(it) },
+    Specialty.Dermatology to listOf("900", "1200", "1700").map { BigDecimal(it) },
+    Specialty.Rheumatology to listOf("950", "1250", "1750").map { BigDecimal(it) },
 )
 
 

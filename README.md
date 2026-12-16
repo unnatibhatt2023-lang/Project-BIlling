@@ -1,12 +1,31 @@
 # Healthcare Billing System
 
-An Healthcare billing app for a healthcare visit. A Kotlin/Micronaut backend calculates the bill, and a React(Vite) frontend form collects information and displays the result.
+A Healthcare billing app for a healthcare visit. A Kotlin/Micronaut backend calculates the bill, and a React(Vite) frontend form collects information and displays the result.
 
-## Project layout
+## Project structure
 
+```
 Project-BIlling/
- - backend -   Kotlin + Micronaut REST API, JUnit 5 tests
- - frontend -   React + Vite form and bill summary
+├── backend/           Kotlin + Micronaut API and tests
+│   └── src/
+│       ├── main/kotlin/com/example/
+│       │   ├── Application.kt
+│       │   └── billing/
+│       │       ├── Billing.kt          billing rules
+│       │       └── api/
+│       │           ├── Dtos.kt         request and response classes
+│       │           └── BillController.kt
+│       └── test/kotlin/com/example/billing/
+│           ├── BillcalTest.kt          billing unit tests
+│           └── api/billAPITest.kt      API test
+├── frontend/          React + Vite form and bill summary
+│   └── src/
+│       ├── App.jsx
+│       ├── api/billing.js
+│       └── components/BillSummary.jsx
+├── docs/screenshots/  README images
+└── README.md
+```
 
 ## Requirements
 
@@ -95,15 +114,26 @@ The project scaffolding (Gradle setup, Micronaut project files, and Vite setup) 
 - 400 response from `/api/bill`: Micronaut returned "Failed to convert argument [billRequest]". The cause was a field name mismatch in the frontend. The form stored the specialty as `doctorSpeciality`, but the request read `form.specialty`, so the field was missing from the body.
 - Blocked module load in Vite: A broken `BillSummary.jsx` (an extra `= bill` after the array) caused a parse error.
 - Stale server responses:  400 mentions an old enum value (for example, `ORTHO` instead of `Ortho`), an old server was running on port 8080. Restart of the srever helps.
+- I referred to Stack Overflow for additional help with debugging and troubleshooting.
+
+
+## Screenshot
+
+![Bill form and summary](docs/screenshots/local_frontend_image.png)
 
 ## Future work
 
 - Multi-page form with predefined fields
 - Look up patient and doctor details by unique ID (NPI or member ID) from a database
-- Validation: NPI format (10 digits), DOB format, practice start date not in the future, non-negative years and visits
+- Validation: NPI format, DOB format, practice start date not in the future, non-negative years and visits
 - Accessibility checks and a may be receipt style bill layout
 - Loading state on the submit button, disabled until required fields are filled
 
+## UI notes
+
+- The current UI is intentionally basic. The focus of this assignment is the billing logic and the API, so the form uses plain HTML elements with minimal styling.
+
+- The interface could be improved with CSS, JavaScript, and React, and the page design could follow a Figma design.
 
 ## Personal Notes to compare Rails with Kotlin, Micronaut;
 
