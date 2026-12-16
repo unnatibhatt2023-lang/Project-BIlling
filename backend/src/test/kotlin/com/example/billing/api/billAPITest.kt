@@ -27,7 +27,7 @@ class BillAPITest(@Client("/") val httpClient: HttpClient) {
 
     @Test
     fun `Controller Test`() {
-        val request = HttpRequest.POST("/api/bill", BillRequest(specialty = Specialty.Ortho, yearsOfExp = 15, priorCompletedVisits = 3,  dob = "2000-01-01", age = 26))
+        val request = HttpRequest.POST("/api/bill", BillRequest(specialty = Specialty.Ortho, yearsOfExp = 15, priorCompletedVisits = 3))
         val response = httpClient.toBlocking().exchange(request, BillResponse::class.java)
         assertEquals(HttpStatus.OK, response.status)
         assertEquals(BigDecimal("800"), response.body()!!.fees)

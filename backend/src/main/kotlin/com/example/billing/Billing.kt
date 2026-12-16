@@ -51,7 +51,3 @@ fun calculateBill(fees: BigDecimal, priorCompletedVisits: Int): Bill {
 private fun money(value: BigDecimal): BigDecimal {
     return value.setScale(2, RoundingMode.HALF_UP)
 }
-
-fun calculateAge(dateOfBirth: LocalDate, today: LocalDate = LocalDate.now()): Int {
-    return Period.between(dateOfBirth, today).years
-}

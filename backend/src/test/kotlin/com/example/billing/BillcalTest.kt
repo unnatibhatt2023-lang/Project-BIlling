@@ -59,13 +59,6 @@ class BillCalTest {
         assertEquals(BigDecimal("869.12"), bill.total)
         assertEquals(BigDecimal("782.21"), bill.insurance)
         assertEquals(BigDecimal("86.91"), bill.copay)
-    }
-    
-    @Test
-    fun `calculate age`() {
-        val dob = java.time.LocalDate.of(2000, 1, 1)
-        val age = calculateAge(dob, java.time.LocalDate.of(2024, 1, 1))
-        assertEquals(24, age)           
-    }
+    } 
 
 }
